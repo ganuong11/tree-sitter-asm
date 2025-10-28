@@ -1,5 +1,21 @@
 [
   {
+    "type": "conditional_def",
+    "named": true,
+    "fields": {
+      "symbol": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "word",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "const",
     "named": true,
     "fields": {
@@ -26,6 +42,10 @@
             "named": true
           },
           {
+            "type": "sizeof_expr",
+            "named": true
+          },
+          {
             "type": "string",
             "named": true
           },
@@ -35,6 +55,21 @@
           }
         ]
       }
+    }
+  },
+  {
+    "type": "global_def",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "inline_var",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -54,6 +89,53 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "include_def",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "inline_var",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "word",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "ident",
+            "named": true
+          },
+          {
+            "type": "int",
+            "named": true
+          },
+          {
+            "type": "sizeof_expr",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "tc_infix",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -89,6 +171,10 @@
         },
         {
           "type": "ptr",
+          "named": true
+        },
+        {
+          "type": "sizeof_expr",
           "named": true
         },
         {
@@ -140,6 +226,7 @@
   {
     "type": "line_comment",
     "named": true,
+    "extra": true,
     "fields": {}
   },
   {
@@ -181,6 +268,45 @@
     }
   },
   {
+    "type": "module_def",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "proc_def",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "word",
+            "named": true
+          }
+        ]
+      },
+      "param": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": ",",
+            "named": false
+          },
+          {
+            "type": ".",
+            "named": false
+          },
+          {
+            "type": "word",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "program",
     "named": true,
     "root": true,
@@ -190,7 +316,23 @@
       "required": false,
       "types": [
         {
+          "type": "conditional_def",
+          "named": true
+        },
+        {
           "type": "const",
+          "named": true
+        },
+        {
+          "type": "global_def",
+          "named": true
+        },
+        {
+          "type": "include_def",
+          "named": true
+        },
+        {
+          "type": "inline_var",
           "named": true
         },
         {
@@ -203,6 +345,26 @@
         },
         {
           "type": "meta",
+          "named": true
+        },
+        {
+          "type": "module_def",
+          "named": true
+        },
+        {
+          "type": "proc_def",
+          "named": true
+        },
+        {
+          "type": "struct_def",
+          "named": true
+        },
+        {
+          "type": "struct_field",
+          "named": true
+        },
+        {
+          "type": "var_def",
           "named": true
         }
       ]
@@ -226,6 +388,10 @@
         },
         {
           "type": "reg",
+          "named": true
+        },
+        {
+          "type": "word",
           "named": true
         }
       ]
@@ -251,6 +417,81 @@
     }
   },
   {
+    "type": "sizeof_expr",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "word",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "struct_def",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "word",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "struct_field",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "meta_ident",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "word",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "?",
+            "named": false
+          },
+          {
+            "type": "float",
+            "named": true
+          },
+          {
+            "type": "int",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "tc_infix",
     "named": true,
     "fields": {
@@ -264,6 +505,10 @@
           },
           {
             "type": "int",
+            "named": true
+          },
+          {
+            "type": "sizeof_expr",
             "named": true
           },
           {
@@ -327,6 +572,52 @@
             "named": true
           },
           {
+            "type": "sizeof_expr",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "tc_infix",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "var_def",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "word",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "ident",
+            "named": true
+          },
+          {
+            "type": "int",
+            "named": true
+          },
+          {
+            "type": "sizeof_expr",
+            "named": true
+          },
+          {
             "type": "string",
             "named": true
           },
@@ -383,6 +674,10 @@
     "named": false
   },
   {
+    "type": ".",
+    "named": false
+  },
+  {
     "type": "/",
     "named": false
   },
@@ -391,7 +686,19 @@
     "named": false
   },
   {
+    "type": "=",
+    "named": false
+  },
+  {
+    "type": "?",
+    "named": false
+  },
+  {
     "type": "[",
+    "named": false
+  },
+  {
+    "type": "[.",
     "named": false
   },
   {
@@ -408,7 +715,8 @@
   },
   {
     "type": "block_comment",
-    "named": true
+    "named": true,
+    "extra": true
   },
   {
     "type": "byte",
@@ -427,12 +735,32 @@
     "named": true
   },
   {
+    "type": "if",
+    "named": false
+  },
+  {
+    "type": "iglobal",
+    "named": false
+  },
+  {
+    "type": "include",
+    "named": false
+  },
+  {
     "type": "label",
     "named": false
   },
   {
     "type": "meta_ident",
     "named": true
+  },
+  {
+    "type": "module",
+    "named": false
+  },
+  {
+    "type": "proc",
+    "named": false
   },
   {
     "type": "ptr",
@@ -447,16 +775,40 @@
     "named": false
   },
   {
+    "type": "rstruct",
+    "named": false
+  },
+  {
+    "type": "sizeof",
+    "named": false
+  },
+  {
     "type": "string",
     "named": true
   },
   {
-    "type": "word",
+    "type": "struct",
+    "named": false
+  },
+  {
+    "type": "uglobal",
+    "named": false
+  },
+  {
+    "type": "used",
+    "named": false
+  },
+  {
+    "type": "var",
     "named": false
   },
   {
     "type": "word",
     "named": true
+  },
+  {
+    "type": "word",
+    "named": false
   },
   {
     "type": "|",

@@ -11,3 +11,11 @@ The parser is included in the
 [nvim-treesitter plugin](https://github.com/nvim-treesitter/nvim-treesitter). To
 use it, simply install it with `:TSInstall asm` or by adding it to your
 `ensure_installed` list.
+
+### Dev command
+```
+tree-sitter parse test/data/freshlib.asm
+tree-sitter generate
+tree-sitter build --wasm
+tree-sitter playground
+```
